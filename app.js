@@ -656,7 +656,7 @@ $('#eForm').addEventListener('submit',async e=>{
   b.disabled=false;
 });
 $('#nmOut').onclick=()=>API.signOut();
-$('#gBtn').hidden=!CFG.googleSignIn;$('#orLine').hidden=!CFG.googleSignIn;$('#eForm').hidden=CFG.emailSignIn===false;
+$('#gBtn').hidden=!CFG.googleSignIn;$('#orLine').hidden=!(CFG.googleSignIn&&CFG.emailSignIn!==false);$('#eForm').hidden=CFG.emailSignIn===false;
 if(CFG.companyName){const t=String(CFG.companyName).slice(0,40)+' expenses';$('#brandName').textContent=t;$('#gateTitle').textContent=t;document.title=t}
 
 /* ---------- preview mode ---------- */
