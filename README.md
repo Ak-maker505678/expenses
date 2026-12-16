@@ -130,3 +130,4 @@ Menu names in Google, Brevo and Supabase can differ slightly from what's written
 | `supabase/setup.sql` | Creates the database, rules and approval functions |
 | `vendor/supabase.js` | Supabase's official browser library (v2.119.2) |
 | `manifest.webmanifest`, `icons/` | Lets phones install it like an app |
+| `privacy.html`, `terms.html` | Privacy policy and terms of service (linked from the sign-in screen). The contact email comes from `config.js` |

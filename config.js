@@ -11,6 +11,9 @@ window.EXPENSES_CONFIG = {
   googleSignIn: false,      // set to true after switching on Google in Supabase (see README)
   emailSignIn: true,        // "Email me a sign-in link"
 
+  // Shown on the privacy policy and terms pages as the contact for questions.
+  contactEmail: "aneeshkhattar5305@gmail.com",
+
   // Optional: shown in the header, e.g. "Acme" becomes "Acme expenses".
   companyName: ""
 };

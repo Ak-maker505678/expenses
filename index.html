@@ -59,6 +59,8 @@ body:not([data-state=app]) .appui{display:none!important}
 .demo{background:var(--ink);color:var(--bg)}.demo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding-block:10px;font-size:14px}
 .demo .btn{border-color:var(--bg);color:var(--bg);min-height:36px;font-size:14px}
 .btn.sm{min-height:36px;padding:0 14px;font-size:14px}
+.legal{font-size:13px;color:var(--mute);margin-top:4px}.legal a{color:inherit;text-underline-offset:3px}
+.appfoot{border-top:1px solid var(--line);padding:18px 0 32px;font-size:13px;color:var(--mute)}.appfoot .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}.appfoot a{color:inherit;text-underline-offset:3px}
 </style>
 <div id="demoBar" class="demo" hidden><div class="wrap"><span><b>Preview mode.</b> Data stays in this browser only. Connect Supabase (see the setup guide) to use it with your team.</span><span class="acts" style="margin:0"><button id="demoSample" class="btn">Load sample data</button><button id="demoClear" class="btn">Clear preview data</button></span></div></div>
 <section id="signin" class="gate"><div class="gatebox">
@@ -68,6 +70,7 @@ body:not([data-state=app]) .appui{display:none!important}
   <div id="orLine" class="orl">or</div>
   <form id="eForm" novalidate><label>Work email<input id="eMail" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"></label><button class="btn pri wide">Email me a sign-in link</button></form>
   <p id="sMsg" class="mute" role="status" aria-live="polite"></p>
+  <p class="legal"><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a></p>
 </div></section>
 <section id="nomember" class="gate"><div class="gatebox">
   <h2>You’re not on the team yet</h2>
@@ -346,6 +349,8 @@ legend{font-weight:600;font-size:14px;padding:0 4px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:70;max-width:calc(100% - 32px)}
 .toast.on{opacity:1;transform:translate(-50%,0)}.toast.bad{background:var(--bad);color:#fff}
 </style>
+<footer class="appfoot appui"><div class="wrap"><span>Bills and claims are private to your team.</span><span><a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms of service</a></span></div></footer>
+
 <div id="ov" class="ov" hidden><div id="sb" class="sb" role="dialog" aria-modal="true" tabindex="-1"></div></div>
 <button id="lb" class="lb" hidden aria-label="Close bill preview"><img alt="Bill"></button>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
