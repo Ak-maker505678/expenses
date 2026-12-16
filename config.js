@@ -8,8 +8,8 @@ window.EXPENSES_CONFIG = {
   supabaseKey: "sb_publishable_uGVTIWkd1ICzcCai9CJPYg_QtCsCKXm",          // the PUBLISHABLE (anon) key. Never the secret / service_role key.
 
   // Sign-in options shown on the sign-in screen.
-  googleSignIn: false,      // set to true after switching on Google in Supabase (see README)
-  emailSignIn: true,        // "Email me a sign-in link"
+  googleSignIn: true,       // "Continue with Google" (switched on in Supabase)
+  emailSignIn: false,       // "Email me a sign-in link": turn on after setting up an email service (README, Part 3 Option B)
 
   // Shown on the privacy policy and terms pages as the contact for questions.
   contactEmail: "aneeshkhattar5305@gmail.com",
