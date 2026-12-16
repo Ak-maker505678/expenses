@@ -2,9 +2,11 @@
 (function () {
   var c = window.EXPENSES_CONFIG || {};
   var org = String(c.companyName || '').trim().slice(0, 60);
+  var legal = String(c.legalName || '').trim().slice(0, 80) || org;
   var mail = String(c.contactEmail || '').trim();
+  if (legal) document.querySelectorAll('[data-org]').forEach(function (e) { e.textContent = legal; });
   if (org) {
-    document.querySelectorAll('[data-org],[data-org-short]').forEach(function (e) { e.textContent = org; });
+    document.querySelectorAll('[data-org-short]').forEach(function (e) { e.textContent = org; });
     document.querySelectorAll('[data-app-name]').forEach(function (e) { e.textContent = org + ' expenses'; });
   }
   if (/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(mail)) {

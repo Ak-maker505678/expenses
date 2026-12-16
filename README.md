@@ -1,12 +1,11 @@
-# Event expenses
+# 1 Magnolia Lane expenses
 
-A website where your team uploads event bills, the event head approves them, Finance approves and records the payout, and everyone sees where each claim stands. It includes a dashboard and Excel import and export.
+A website where employees submit expense claims under the company's Travel, Food, Expenses & Reimbursement Policy. Each department's functional head reviews them, Finance checks them, Management approves the larger ones and policy exceptions, and Finance records the payout on the 15th. It includes the policy itself, a dashboard, and Excel import and export.
 
 - **Website hosting:** GitHub Pages (free)
 - **Data, bills and sign-in:** Supabase (free plan to start)
 - **Works on phones:** open the website and choose **Add to Home Screen** to use it like an app.
 
-Until Supabase is connected, the website runs in **preview mode**. Data then stays in your own browser, so you can try it straight away.
 
 ---
 
@@ -94,11 +93,17 @@ Menu names in Google, Brevo and Supabase can differ slightly from what's written
 
 ## Part 4 — Run your team
 
-1. On the **Team** tab, add each colleague's work email. Choose **Finance** for people who give the second approval and record payments.
-2. On the **Events** tab, add events one by one or use **Add several** to paste them from Excel. Choose an **event head** for each.
-3. Send everyone the website link.
+1. On the **Team** tab, add each colleague's work email with their **department**, **grade** and employee ID. Choose **Finance** for people who check claims and record payments, and tick **Management approver** for the people who give Management approval.
+2. Still on the Team tab, choose a **functional head** and an **alternate** for each department. Leave Finance and Accounts and the Founder's Office without a head: the policy has a Management approver review those.
+3. Fix anything listed under **Setup check** (for example, you need at least two Finance people and two Management approvers so everyone's own claims can be checked).
+4. Optionally add events or projects on the **Events** tab, one by one or with **Add several** from Excel. Flowers, event logistics and venue transport must be tagged to one.
+5. Send everyone the website link. Each person reads and accepts the policy on the **Policy** tab before their first claim.
 
-**How a claim moves:** employee submits → event head approves → Finance approves → Finance marks it reimbursed with the UTR/UPI reference. Claims without an event head, or submitted by the event head, go straight to Finance. Nobody can approve their own claim, except the owner at the Finance step.
+**How a claim moves (policy section 9):** employee submits → their department's functional head (or alternate) reviews it → Finance checks it → Management approves it if it's above ₹15,000, over a policy cap, a client gift or "other" → Finance marks it reimbursed with the UTR/UPI reference on the 15th. A functional head's own claims, Finance's claims and claims from departments without a head are reviewed by a Management approver instead. Nobody can approve their own claim or approve the same claim twice.
+
+**Policy rules the website enforces:** the caps for air, rail, hotel (per night) and meals by grade; mileage at ₹4/km (two-wheeler) and ₹10/km (car), calculated automatically; a reason for anything over a cap; approval in advance for client meals, hospitality, emergency purchases, gifts, claims above ₹30,000 and air travel by operations staff; a reason for claims more than 7 days late; bills for everything except mileage, with a note allowed instead for public transport, autos, porterage and parking.
+
+**The policy text** is stored in the database (table `app_settings`, key `policy`), not in this repository, so only signed-in team members can read it. The caps are part of the website's code and the database rules (`supabase/setup.sql`); changing a cap means changing both.
 
 ---
 
@@ -107,7 +112,7 @@ Menu names in Google, Brevo and Supabase can differ slightly from what's written
 - **Free plan pausing:** Supabase pauses free projects after about a week with no activity. If that happens, open the Supabase dashboard and click **Resume project**. Your data comes back. The Pro plan (from $25/month) never pauses.
 - **Backups:** the free plan has no automatic backups. Use **Download Excel** on the All expenses tab regularly, or move to Pro for daily backups.
 - **Storage:** the free plan includes 500 MB of data and 1 GB of bill files. Photos are shrunk before upload, so that's a few thousand bills.
-- **Security:** every rule is enforced by the database, not just the website. People only see their own claims; event heads see their events; Finance and the owner see everything. Bills are private files that open only for people allowed to see the claim. The publishable key in `config.js` is designed to be public, but keep the secret key private.
+- **Security:** every rule is enforced by the database, not just the website. People see their own claims; functional heads see their departments' claims; Finance, Management approvers and the owner see everything. Bills are private files that open only for people allowed to see the claim. The publishable key in `config.js` is designed to be public, but keep the secret key private.
 - **Removing someone:** remove them on the Team tab and they lose access at once. Their past claims stay in the records.
 
 ## Troubleshooting
@@ -125,7 +130,7 @@ Menu names in Google, Brevo and Supabase can differ slightly from what's written
 | File | What it is |
 |---|---|
 | `index.html`, `app.js` | The website |
-| `api.js` | Talks to Supabase (or preview storage) |
+| `api.js` | Talks to Supabase |
 | `config.js` | **Your settings**: the only file you need to edit |
 | `supabase/setup.sql` | Creates the database, rules and approval functions |
 | `vendor/supabase.js` | Supabase's official browser library (v2.119.2) |

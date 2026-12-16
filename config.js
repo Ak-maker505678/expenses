@@ -3,7 +3,6 @@
 // =====================================================================
 window.EXPENSES_CONFIG = {
   // From Supabase: Project Settings > API (or the Connect button).
-  // Leave both empty to try the website in preview mode.
   supabaseUrl: "https://csbldagpwamvnysadgms.supabase.co",
   supabaseKey: "sb_publishable_uGVTIWkd1ICzcCai9CJPYg_QtCsCKXm",          // the PUBLISHABLE (anon) key. Never the secret / service_role key.
 
@@ -14,6 +13,7 @@ window.EXPENSES_CONFIG = {
   // Shown on the privacy policy and terms pages as the contact for questions.
   contactEmail: "aneeshkhattar5305@gmail.com",
 
-  // Optional: shown in the header, e.g. "Acme" becomes "Acme expenses".
-  companyName: ""
+  // Shown in the header ("1 Magnolia Lane expenses") and on the privacy and terms pages.
+  companyName: "1 Magnolia Lane",
+  legalName: "1 Magnolia Lane Pvt. Ltd."
 };

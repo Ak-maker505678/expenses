@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Event expenses</title>
-<meta name="description" content="Submit event bills, get them approved by the event head and Finance, and track reimbursements.">
+<title>1 Magnolia Lane expenses</title>
+<meta name="description" content="Submit expense claims, get them reviewed by your functional head and Finance, and track reimbursements.">
 <meta name="theme-color" content="#b8f5d0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
@@ -41,7 +41,7 @@ pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html
 </style>
 <header class="top">
   <div class="wrap topin">
-    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#b8f5d0"/><path d="M10 8h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="round"/><path d="M13 13h6M13 17h4" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg><span id="brandName">Event expenses</span></div>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#b8f5d0"/><path d="M10 8h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z" fill="none" stroke="#0a0a0a" stroke-width="2" stroke-linejoin="round"/><path d="M13 13h6M13 17h4" stroke="#0a0a0a" stroke-width="2" stroke-linecap="round"/></svg><span id="brandName">Expenses</span></div>
     <div id="who" class="who"></div>
   </div>
 </header>
@@ -56,16 +56,13 @@ body:not([data-state=app]) .appui{display:none!important}
 .wide{width:100%}
 .orl{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}.orl::before,.orl::after{content:"";flex:1;height:1px;background:var(--line)}
 .gbtn svg{width:18px;height:18px}
-.demo{background:var(--ink);color:var(--bg)}.demo .wrap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding-block:10px;font-size:14px}
-.demo .btn{border-color:var(--bg);color:var(--bg);min-height:36px;font-size:14px}
 .btn.sm{min-height:36px;padding:0 14px;font-size:14px}
 .legal{font-size:13px;color:var(--mute);margin-top:4px}.legal a{color:inherit;text-underline-offset:3px}
 .appfoot{border-top:1px solid var(--line);padding:18px 0 32px;font-size:13px;color:var(--mute)}.appfoot .wrap{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between}.appfoot a{color:inherit;text-underline-offset:3px}
 </style>
-<div id="demoBar" class="demo" hidden><div class="wrap"><span><b>Preview mode.</b> Data stays in this browser only. Connect Supabase (see the setup guide) to use it with your team.</span><span class="acts" style="margin:0"><button id="demoSample" class="btn">Load sample data</button><button id="demoClear" class="btn">Clear preview data</button></span></div></div>
 <section id="signin" class="gate"><div class="gatebox">
-  <h1 id="gateTitle">Event expenses</h1>
-  <p class="mute">Submit event bills, get approvals and track reimbursements. Sign in with your work email.</p>
+  <h1 id="gateTitle">Expenses</h1>
+  <p class="mute">Submit expense claims, get approvals and track reimbursements. Sign in with your work email.</p>
   <button id="gBtn" class="btn wide gbtn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continue with Google</button>
   <div id="orLine" class="orl">or</div>
   <form id="eForm" novalidate><label>Work email<input id="eMail" type="email" autocomplete="email" inputmode="email" placeholder="you@company.com"></label><button class="btn pri wide">Email me a sign-in link</button></form>
@@ -107,7 +104,7 @@ body:not([data-state=app]) .appui{display:none!important}
     </div>
     <div class="pipe">
       <h2 id="pipeH" style="font-size:22px">Where claims stand</h2>
-      <p class="mute">Bills go to the event head first, then to Finance, then get reimbursed.</p>
+      <p class="mute">Claims go to your department’s functional head, then Finance, and to Management above ₹15,000 or over a policy cap. Payments go out on the 15th.</p>
       <ol id="pipe" class="steps"></ol>
     </div>
   </div>
@@ -126,8 +123,12 @@ body:not([data-state=app]) .appui{display:none!important}
 <style>
 main{padding-block:26px 72px}
 .msg{padding:14px 16px;border:1.5px solid var(--ink);border-radius:12px;margin-bottom:18px;font-weight:500}
-.setup{background:var(--soft);border-radius:16px;padding:20px;margin-bottom:22px;display:grid;gap:10px}
-.setup ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+.notes{display:grid;gap:10px;margin-bottom:20px}.notes:empty{display:none}
+.note{background:var(--soft);border-inline-start:4px solid var(--ink);border-radius:10px;padding:12px 16px}
+.note .linkbtn{margin-inline-start:4px}
+.nt2{grid-column:1/-1;font-size:14px;font-weight:600}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.flags .chip{white-space:nowrap}
+.secn{font-size:14px;margin:-4px 0 12px}
 .linkbtn{background:none;border:0;padding:0;font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:auto}
 .vh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
 .seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px}
@@ -146,14 +147,7 @@ main{padding-block:26px 72px}
 </style>
 <main class="wrap appui">
   <div id="msg" class="msg" role="status" hidden></div>
-  <section id="setup" class="setup" hidden>
-    <h3>Set up in three steps</h3>
-    <ol>
-      <li><button class="linkbtn" data-goev="1">Add your first event</button>, or <button class="linkbtn" data-bulk="1">add several at once</button> from Excel.</li>
-      <li>Add your colleagues and Finance team on the <button class="linkbtn" data-tab="team">Team</button> tab.</li>
-      <li>Send everyone the website link. They sign in with the email you added.</li>
-    </ol>
-  </section>
+  <div id="notes" class="notes"></div>
 
   <section id="v-mine" class="view">
     <div class="vh"><h2>My claims</h2>
@@ -213,21 +207,21 @@ details.tv summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:32
   <section id="v-dashboard" class="view" hidden>
     <div class="dctl">
       <div id="dPer" class="seg" role="group" aria-label="Period"><button data-per="m" aria-pressed="false">This month</button><button data-per="fy" aria-pressed="true">This FY</button><button data-per="12" aria-pressed="false">12 months</button><button data-per="all" aria-pressed="false">All time</button></div>
+      <select id="dDept" aria-label="Department"><option value="">All departments</option></select>
       <select id="dEv" aria-label="Event"><option value="">All events</option></select>
     </div>
     <div id="dashOut"><p class="mute">Loading…</p></div>
   </section>
 
 <style>
-.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) auto;gap:10px;margin-bottom:20px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr)) auto;gap:10px;margin-bottom:20px}
 @media(max-width:900px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters input{grid-column:1/-1}}
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line);margin-bottom:26px}
 .figs div{padding:16px 16px 16px 0;display:grid;gap:4px}
 .figs b{font-size:clamp(22px,3vw,30px)}
 .figs .mute{font-size:14px}
 @media(max-width:700px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bds{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;margin-bottom:30px}
-@media(max-width:760px){.bds{grid-template-columns:minmax(0,1fr)}}
+.bds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 40px;margin-bottom:30px}
 .bd h3{margin-bottom:12px}
 .brow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-bottom:12px}
 .brow .bar{grid-column:1/-1;height:8px}
@@ -243,12 +237,13 @@ details.tv summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:32
     <div class="vh"><h2>All expenses</h2><p id="allScope" class="mute"></p></div>
     <div class="filters">
       <input id="fq" type="search" placeholder="Search description, ref, client…" aria-label="Search expenses" autocomplete="off">
+      <select id="fdept" aria-label="Department"><option value="">All departments</option></select>
       <select id="fev" aria-label="Event"><option value="">All events</option></select>
       <select id="femp" aria-label="Employee"><option value="">All employees</option></select>
-      <select id="fst" aria-label="Status"><option value="">Any status</option><option value="pending_head">With event head</option><option value="pending_finance">With Finance</option><option value="approved">Approved, to pay</option><option value="paid">Reimbursed</option><option value="rejected">Sent back</option><option value="withdrawn">Withdrawn</option></select>
+      <select id="fst" aria-label="Status"><option value="">Any status</option><option value="pending_head">In business review</option><option value="pending_finance">With Finance</option><option value="pending_mgmt">With Management</option><option value="approved">Approved, to pay</option><option value="paid">Reimbursed</option><option value="rejected">Sent back</option><option value="declined">Rejected</option><option value="withdrawn">Withdrawn</option></select>
       <button id="xl" class="btn">Download Excel</button>
     </div>
-    <p class="mute" style="font-size:14px;margin:-8px 0 20px">Download Excel saves the claims matching these filters, totals by event and by employee, and a sheet of all events.</p>
+    <p class="mute" style="font-size:14px;margin:-8px 0 20px">Download Excel saves the claims matching these filters, totals by department, employee and category, and a sheet of all events.</p>
     <div id="allOut"></div>
   </section>
 
@@ -274,32 +269,52 @@ details.tv summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:32
 .how{margin:0;padding-inline-start:22px;display:grid;gap:10px}
 .memform{display:grid;gap:12px}.memform label{display:grid;gap:6px;font-weight:600;font-size:14px}.memform .btn{justify-self:start}
 .people li{flex-wrap:wrap}.people .mm{display:grid;flex:1 1 180px}.people .mm .mute{font-size:13px;overflow-wrap:anywhere}.people select{width:auto;min-width:130px}
+.mrow,.depts li{display:grid!important;grid-template-columns:minmax(0,1fr);gap:8px;padding:12px 14px!important}
+.mf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mf select,.mf input{width:auto;flex:1 1 170px;min-height:40px;padding:6px 10px;font-size:15px}.mf input{max-width:170px}
+.mf .chk{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:500}.mf .chk input{width:20px;height:20px;min-height:20px;flex:none}
+.depts .mf label{display:grid;gap:4px;flex:1 1 200px;font-size:13px;color:var(--mute);font-weight:600}.depts .mf select{width:100%}
+.warn{font-size:13px;font-weight:600;color:var(--bad)}
+.chkp{margin-bottom:20px}.issues{margin:0;padding-inline-start:20px;display:grid;gap:6px}.okline{font-weight:600}
+.memform .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500}.memform .chk input{width:20px;height:20px;min-height:20px;flex:none;margin-top:2px}
+.lim{border:1.5px solid var(--ink);border-radius:16px;padding:18px 20px;display:grid;gap:8px;margin-bottom:26px}.lim .tbl td{padding:8px 10px 8px 0}.lim .tbl tr{cursor:default}
+.polh{display:grid;gap:6px;margin-bottom:20px}.polh h2{max-width:28ch}
+.toc{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin-bottom:28px;padding-bottom:18px;border-bottom:1px solid var(--line)}.toc a{color:inherit;text-underline-offset:3px}
+.pol{display:grid;gap:30px;max-width:900px}.pol section{display:grid;gap:10px;scroll-margin-top:70px}.pol h3{font-size:21px}.pol h4{font-size:16px;margin:6px 0 0}.pol ul{margin:0;padding-inline-start:22px;display:grid;gap:6px}
+.tw{overflow-x:auto}.pt{font-size:14px;min-width:520px}.pt tbody tr{cursor:default}.pt td{padding:8px 12px 8px 0}
+.ackbox{display:grid;gap:10px;justify-items:start;background:var(--field);color:var(--fink);border-radius:16px;padding:18px 20px;margin:0 0 26px}.pol~.ackbox{margin:30px 0 0}
+.ackd{font-weight:600;margin-top:30px}
 </style>
+  <section id="v-policy" class="view" hidden>
+    <div id="polOut"><p class="mute">Loading…</p></div>
+  </section>
+
   <section id="v-team" class="view" hidden>
-    <div class="vh"><h2>Team &amp; roles</h2><p id="memCount" class="mute"></p></div>
+    <div class="vh"><h2>Team &amp; departments</h2><p id="memCount" class="mute"></p></div>
+    <div class="panel chkp"><h3>Setup check</h3><div id="chkOut"></div></div>
     <div class="grid2">
       <div class="panel">
         <h3>Add someone</h3>
-        <p class="mute">Only people on this list can sign in and use the tracker.</p>
+        <p class="mute">Only people on this list can sign in. Their department decides who reviews their claims; their grade sets their policy limits.</p>
         <form id="addMem" class="memform" novalidate>
-          <label>Work email<input id="mEmail" type="email" inputmode="email" autocomplete="off" placeholder="colleague@company.com"></label>
-          <label><span>Name <span class="opt">optional, they can add it later</span></span><input id="mName" maxlength="60" autocomplete="off"></label>
-          <label>Role<select id="mRole"><option value="member">Employee: submits claims, approves as event head</option><option value="finance">Finance: second approval and payments</option></select></label>
+          <div class="two"><label>Work email<input id="mEmail" type="email" inputmode="email" autocomplete="off" placeholder="colleague@company.com"></label>
+          <label><span>Name <span class="opt">optional</span></span><input id="mName" maxlength="60" autocomplete="off"></label></div>
+          <div class="two"><label>Department<select id="mDept"></select></label><label>Grade<select id="mGrade"></select></label></div>
+          <div class="two"><label><span>Employee ID <span class="opt">optional</span></span><input id="mEmp" maxlength="40" autocomplete="off"></label>
+          <label>Role<select id="mRole"><option value="member">Employee</option><option value="finance">Finance: checks claims and records payments</option></select></label></div>
+          <label class="chk"><input id="mAppr" type="checkbox"> Management approver: reviews heads’ and Finance’s claims, approves above ₹15,000 or over a cap</label>
           <button class="btn pri">Add to team</button>
           <p id="mErr" class="err"></p>
         </form>
-        <ul id="memList" class="people"></ul>
       </div>
       <div class="panel">
-        <h3>How people get access</h3>
-        <ol class="how">
-          <li>Add each colleague’s work email here. Choose <b>Finance</b> for people who give the second approval and record payments.</li>
-          <li>Send them the website link. They sign in with that same email.</li>
-          <li>Give each event an <b>event head</b> on the Events tab. They approve that event’s claims first.</li>
-          <li>Remove someone here and they lose access straight away. Their past claims stay in the records.</li>
-        </ol>
-        <p class="mute" style="font-size:14px">On a phone, open the website and choose <b>Add to Home Screen</b> from the browser menu to use it like an app.</p>
+        <h3>Departments and functional heads</h3>
+        <p class="mute">Each department’s functional head reviews its claims first. The alternate covers when they’re away. A head’s own claims, and claims from a department with no head, go to a Management approver. The policy leaves Finance and Accounts and the Founder’s Office to Management approvers.</p>
+        <ul id="deptList" class="people depts"></ul>
       </div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <div class="vh" style="margin:0"><h3>People</h3><input id="memQ" type="search" placeholder="Find someone" aria-label="Find someone" autocomplete="off" style="max-width:280px"></div>
+      <ul id="memList" class="people"></ul>
     </div>
   </section>
 </main>
@@ -328,6 +343,8 @@ legend{font-weight:600;font-size:14px;padding:0 4px}
 .th small{display:block;font-weight:400;font-size:11px;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:86px}
 .rm{position:absolute;top:4px;right:4px;width:34px;height:34px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:18px;line-height:1}
 .err{color:var(--bad);font-weight:600}.err:empty{display:none}
+#cRest{display:grid;gap:14px}.hint{font-size:14px;color:var(--mute);margin-top:-6px}.cap2{font-size:14px;font-weight:600;padding:10px 12px;border-radius:10px;background:var(--soft)}.cap2.over{background:transparent;border:1.5px solid var(--bad);color:var(--bad)}
+.warnl{color:var(--bad);font-size:14px;font-weight:600;margin-top:8px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .dsc{font-size:18px;margin:4px 0 10px}
 .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:16px 0}

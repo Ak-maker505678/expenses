@@ -1,7 +1,7 @@
 {
-  "name": "Event expenses",
+  "name": "1 Magnolia Lane expenses",
   "short_name": "Expenses",
-  "description": "Submit event bills, get approvals and track reimbursements.",
+  "description": "Submit expense claims, get approvals and track reimbursements.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
