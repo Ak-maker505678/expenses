@@ -646,7 +646,7 @@ $('#addMem').addEventListener('submit',async e=>{
 });
 
 /* ---------- sign-in ---------- */
-$('#gBtn').onclick=async()=>{$('#sMsg').textContent='';try{await API.signInGoogle()}catch(x){$('#sMsg').textContent=/provider is not enabled|unsupported provider/i.test(x.message||'')?'Google sign-in isn’t switched on yet. Use the email link instead, or ask the owner to set up Google sign-in.':errMsg(x)}};
+$('#gBtn').onclick=async()=>{$('#sMsg').textContent='';try{await API.signInGoogle()}catch(x){$('#sMsg').textContent=/provider is not enabled|unsupported provider/i.test(x.message||'')?'Google sign-in isn’t switched on yet. The tracker’s owner needs to turn it on in Supabase (Authentication → Sign In / Providers → Google → Save).':errMsg(x)}};
 $('#eForm').addEventListener('submit',async e=>{
   e.preventDefault();const em=$('#eMail').value.trim().toLowerCase(),m=$('#sMsg'),b=$('#eForm .btn');
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Enter your email address.';return}

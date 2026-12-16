@@ -39,7 +39,14 @@
       mode: 'live',
       async session() { const { data } = await sb.auth.getSession(); return who(data.session && data.session.user); },
       onAuth(cb) { sb.auth.onAuthStateChange((ev, s) => { if (ev !== 'TOKEN_REFRESHED') cb(who(s && s.user)); }); },
-      async signInGoogle() { unwrap(await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here() } })); },
+      async signInGoogle() {
+        // Check first, so people get a clear message instead of Supabase's error page.
+        try {
+          const r = await fetch(url + '/auth/v1/settings', { headers: { apikey: key } });
+          if (r.ok) { const j = await r.json(); if (j && j.external && j.external.google === false) fail('Unsupported provider: provider is not enabled'); }
+        } catch (e) { if (/provider is not enabled/.test(e.message || '')) throw e; }
+        unwrap(await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here() } }));
+      },
       async signInEmail(email) { unwrap(await sb.auth.signInWithOtp({ email, options: { emailRedirectTo: here(), shouldCreateUser: true } })); },
       async signOut() { await sb.auth.signOut(); },
       async load() {
