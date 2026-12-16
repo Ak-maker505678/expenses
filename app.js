@@ -652,7 +652,7 @@ $('#eForm').addEventListener('submit',async e=>{
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){m.textContent='Enter your email address.';return}
   b.disabled=true;m.textContent='Sending…';
   try{await API.signInEmail(em);m.textContent=`Check ${em} for a sign-in link. Open it on this device.`}
-  catch(x){m.textContent=/rate limit/i.test(x.message||'')?'Too many sign-in emails have been sent in the last hour. Try again later, or use Google sign-in.':/not authorized|not allowed/i.test(x.message||'')?'Sign-in emails can’t be sent to this address yet. The owner needs to set up email sending (see the setup guide).':errMsg(x)}
+  catch(x){m.textContent=/rate limit/i.test(x.message||'')?(CFG.googleSignIn?'Too many sign-in emails have been sent in the last hour. Use Continue with Google instead, or try again later.':'Sign-in emails are paused for now: the free email service sends only a few an hour. Ask the owner to switch on Google sign-in or an email service.'):/not authorized|not allowed/i.test(x.message||'')?'Sign-in emails can’t be sent to this address yet. Ask the owner to switch on Google sign-in or an email service.':errMsg(x)}
   b.disabled=false;
 });
 $('#nmOut').onclick=()=>API.signOut();
